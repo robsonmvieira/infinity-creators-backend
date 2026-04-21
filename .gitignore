@@ -28,7 +28,12 @@ wheels/
 .serena/
 
 # Docs locais
-docs/*.md
+docs
+*.md
+!README.md
+
+# Scripts de diagnóstico
+diagnostico.*
 
 # REST client files
 *.rest
