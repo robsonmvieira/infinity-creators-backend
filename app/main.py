@@ -8,6 +8,9 @@ from fastapi.responses import JSONResponse
 from app.config import settings
 from app.routes import (
     auth_router,
+    brand_router,
+    content_router,
+    youtube_router,
 )
 
 logging.basicConfig(
@@ -44,12 +47,15 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_allowed_origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
 # Routers
 app.include_router(auth_router)
+app.include_router(brand_router)
+app.include_router(content_router)
+app.include_router(youtube_router)
 
 
 @app.get("/")

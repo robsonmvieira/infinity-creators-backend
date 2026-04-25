@@ -28,6 +28,9 @@ if config.config_file_name is not None:
 # =============================================
 from app.modules.shared.infra.database.orm.metadata import Base  # noqa: E402, F401
 from app.modules.identity.domain.entities import user  # noqa: E402, F401
+from app.modules.youtube.domain.entities import youtube_content  # noqa: E402, F401
+from app.modules.brand.domain.entities import brand  # noqa: E402, F401
+from app.modules.content.domain.entities import content_request  # noqa: E402, F401
 
 target_metadata = [Base.metadata]
 
